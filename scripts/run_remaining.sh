@@ -4,7 +4,7 @@ set -e
 cd "$(dirname "$0")/.."
 while pgrep -f tune_niblack_ext.py >/dev/null; do sleep 30; done
 test -f results/dev_tuning/scores_niblack_ext.csv.gz
-python3 scripts/select_params.py > results/select_final.log 2>&1        # freeze
+python3 scripts/select_params.py > results/select_final.log 2>&1        # already frozen; re-run is identical
 cp configs/frozen.yaml results/frozen_at_test_time.yaml
 # DIBCO 2017 test (1 core) and SD7K dev tuning (1 core) in parallel
 python3 scripts/run_test_dibco.py > results/test_dibco2017.log 2>&1 &

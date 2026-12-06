@@ -106,11 +106,15 @@ def main():
     man = pd.read_csv(DATA / "manifest.csv")
     rows = man[man.subset == a.subset].to_dict("records")
     if a.subset == "dev":
-        out = []
+        f = OUT / "dev_scores.csv"
+        out = pd.read_csv(f).to_dict("records") if f.exists() else []  # resume
+        done = {r["name"] for r in out}
+        rows = [r for r in rows if r["name"] not in done]
+        print(f"resuming with {len(done)} photos done", flush=True)
         with Pool(a.workers) as p:
             for i, res in enumerate(p.imap_unordered(dev_one, rows), 1):
                 out += res; print(f"{i}/{len(rows)}", flush=True)
-        pd.DataFrame(out).to_csv(OUT / "dev_scores.csv", index=False)
+                pd.DataFrame(out).to_csv(f, index=False)  # save after every photo
     else:
         fz = yaml.safe_load(open("configs/frozen_sd7k.yaml"))
         thr = yaml.safe_load(open("configs/frozen.yaml"))["corrected"]["closing+sauvola"]["threshold_params"]
