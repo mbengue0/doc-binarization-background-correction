@@ -140,6 +140,20 @@ def fig_stroke():
     fig.savefig(OUT / "fig_stroke_width.png"); plt.close(fig)
 
 
+def fig_sd7k():
+    """Zoomed SD7K test crops: Sauvola without and with closing correction (frozen settings)."""
+    D = "results/sd7k/test_outputs/"
+    cases = [("IMG_7899", (1350, 1750, 0, 700)), ("IMG_8170", (700, 1150, 300, 1100))]
+    fig, ax = plt.subplots(2, 3, figsize=(15, 6.4))
+    for i, (n, (y0, y1, x0, x1)) in enumerate(cases):
+        for j, (sub, t) in enumerate([("input", "Shadowed photo"), ("bin_none", "Sauvola, no correction"),
+                                      ("bin_closing_auto", "Sauvola after closing (automatic size)")]):
+            im = cv2.imread(f"{D}{sub}/{n}.png", 0)
+            ax[i, j].imshow(im[y0:y1, x0:x1], cmap="gray", vmin=0, vmax=255); ax[i, j].axis("off")
+            ax[i, j].set_title(f"{t}  ({n})" if j == 0 else t, fontsize=10)
+    fig.savefig(OUT / "fig_sd7k_examples.png"); plt.close(fig)
+
+
 if __name__ == "__main__":
-    for f in (fig_pipeline, fig_failure, fig_main_paired, fig_overview, fig_time, fig_dev_curves, fig_stroke):
+    for f in (fig_pipeline, fig_failure, fig_main_paired, fig_overview, fig_time, fig_dev_curves, fig_stroke, fig_sd7k):
         f(); print("ok", f.__name__)

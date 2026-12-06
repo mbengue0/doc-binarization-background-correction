@@ -4,9 +4,9 @@ Research question: does choosing the background-correction kernel size
 automatically from the estimated text stroke width improve binarization compared
 with a fixed kernel size?
 
-Status: **development tuning done (DIBCO 2009-2016); final test on DIBCO 2017 not yet run;
-SD7K not yet started.** Every methodological decision and change is logged in
-[`TUNING_PROTOCOL.md`](TUNING_PROTOCOL.md). DIBCO 2017 has not been used for any choice.
+Status: **experiments complete.** DIBCO 2017 results in `results/test_dibco2017/`,
+SD7K results in `results/sd7k/`, figures in `results/figures/`. Every methodological decision and change is logged in
+[`TUNING_PROTOCOL.md`](TUNING_PROTOCOL.md). DIBCO 2017 and the SD7K test pages were not used for any choice.
 
 Datasets are not stored in this repository; `scripts/prepare_dibco.py` downloads
 them from the official DIBCO sites and rebuilds `data/dibco/` (checked against
@@ -87,3 +87,18 @@ python scripts/select_params.py            # applies TUNING_PROTOCOL.md rules ->
 
 `third_party/DIBCO_metrics.m` and `tests/5.bmp`, `tests/5_gt.bmp` come from
 https://github.com/kzagoris/DibcoEvaluation (MIT licence, see `third_party/LICENSE_DibcoEvaluation_MIT`).
+
+## Main results
+
+* DIBCO 2017, closing + Sauvola: automatic size 82.72 vs fixed 82.37 F-measure, automatic better on
+  15/20 images, paired Wilcoxon p = 0.090 (not significant).
+* Background correction: Otsu 77.8 -> 85.0 F-measure with closing (19/20 images better).
+* SD7K, 30 unseen text pages: PSNR after exposure matching 21.7 -> 28.6 dB with closing; automatic vs
+  fixed differs by 0.02 dB (p = 0.047).
+
+## Demo
+
+```
+python scripts/demo.py path/to/photo.png --out demo_out      # every step + a side-by-side panel
+python scripts/make_demo_video.py                             # the silent demo video (needs demo outputs, see its docstring)
+```

@@ -145,7 +145,7 @@ def s4_kernel():
 
 def s5_limits():
     im = two_up(OUT / "leaf/1_input.png", "Sharp-edged shadow",
-                OUT / "leaf/5_binary_corrected.png", "After correction: text broken at the shadow edges",
+                OUT / "leaf/5_binary_corrected.png", "Otsu after correction: text broken at the shadow edges",
                 "Limits", "Correction is not perfect", "")
     sc = Scene("s5"); sc.fade(canvas(), im, 0.5); sc.hold(im, 6.5); return sc.close()
 
@@ -156,8 +156,8 @@ def s6_results():
     piv = t.pivot(index="image", columns="config", values="fm")
     n_auto = int((piv["closing-auto-sauvola"] > piv["closing-fixed-sauvola"]).sum())
     n_otsu = int((piv["closing-fixed-otsu"] > piv["none-otsu"]).sum())
-    im = canvas(); d = ImageDraw.Draw(im); header(d, "Results", "DIBCO 2017 test set, 20 images (F-measure)")
-    lines = [("Main question: automatic vs fixed size (closing + Sauvola)", None),
+    im = canvas(); d = ImageDraw.Draw(im); header(d, "Results", "On test data never used for tuning")
+    lines = [("DIBCO 2017, 20 images: automatic vs fixed size (closing + Sauvola, F-measure)", None),
              (f"{m['closing-auto-sauvola']:.2f} vs {m['closing-fixed-sauvola']:.2f}; automatic better on {n_auto} of 20 images", BLUE),
              (f"Wilcoxon p = {w.p_value:.2f}: not statistically significant", INK2),
              ("Background correction helps a global threshold a lot", None),
