@@ -142,3 +142,15 @@ and is frozen. Niblack's selected window is again at the grid edge (w = 601) for
 every pipeline: with windows this large Niblack approaches a global mean-minus-k-std
 threshold. Reported as a limitation, as decided in Amendment 2.
 Main comparison: closing + Sauvola (w = 101, k = 0.2), fixed r = 8 vs automatic f = 1.5.
+
+## Amendment 4 (2026-12-06): exploratory text-pixel PSNR on SD7K
+
+Decided AFTER seeing the SD7K development selection and BEFORE seeing any SD7K
+test score. The development selection preferred very small radii (closing r = 5;
+rolling ball r = 3, the smallest value in the grid; auto factor 1.0 for rolling
+ball, also the smallest). Whole-page PSNR is dominated by paper pixels, so it can
+reward a kernel that removes the shadow while fading the letters. As an
+exploratory, not pre-declared, check we also report PSNR on text pixels only
+(text = Otsu on the shadow-free target, dilated by 1 px), after the same global
+gain/offset mapping (`scripts/sd7k_text_metric.py`). The frozen SD7K settings and
+the primary metric are unchanged.

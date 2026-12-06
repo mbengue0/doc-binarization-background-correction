@@ -1,0 +1,17 @@
+selected_on: 20 SD7K development pages, mean page-level aligned PSNR
+closing:
+  fixed_radius: 5
+  dev_psnr_fixed: 28.276
+  auto_factor: 1.5
+  dev_psnr_auto: 28.32
+median:
+  fixed_radius: 16
+  dev_psnr_fixed: 27.91
+  auto_factor: 4.0
+  dev_psnr_auto: 27.904
+rolling_ball:
+  fixed_radius: 3
+  dev_psnr_fixed: 27.961
+  auto_factor: 1.0
+  dev_psnr_auto: 27.962
+none_dev_psnr: 22.123
