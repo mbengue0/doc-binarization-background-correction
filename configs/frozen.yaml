@@ -5,7 +5,7 @@ baselines:
     w: 51
     k: 0.2
   niblack:
-    w: 201
+    w: 601
     k: 1.5
 corrected:
   closing+otsu:
@@ -20,7 +20,7 @@ corrected:
     auto_factor: 1.5
   closing+niblack:
     threshold_params:
-      w: 201
+      w: 601
       k: 1.5
     fixed_radius: 12
     auto_factor: 2.0
@@ -36,10 +36,10 @@ corrected:
     auto_factor: 4.0
   median+niblack:
     threshold_params:
-      w: 201
-      k: 1.5
-    fixed_radius: 40
-    auto_factor: 8.0
+      w: 601
+      k: 1.0
+    fixed_radius: 20
+    auto_factor: 4.0
   rolling_ball+otsu:
     threshold_params: {}
     fixed_radius: 8
@@ -52,7 +52,7 @@ corrected:
     auto_factor: 1.5
   rolling_ball+niblack:
     threshold_params:
-      w: 201
+      w: 601
       k: 1.5
     fixed_radius: 8
     auto_factor: 1.5
