@@ -36,3 +36,23 @@ def restoration_metrics(pred: np.ndarray, ref: np.ndarray) -> dict:
     """
     return {"psnr": float(peak_signal_noise_ratio(ref, pred, data_range=255)),
             "ssim": float(structural_similarity(ref, pred, data_range=255))}
+
+
+def fit_gain_offset(pred: np.ndarray, ref: np.ndarray) -> np.ndarray:
+    """Least-squares a*pred + b ~ ref over all pixels, clipped to [0, 255].
+    Removes global exposure/contrast differences so the metric reflects the
+    remaining spatial (shadow) error."""
+    x = pred.astype(np.float64).ravel(); y = ref.astype(np.float64).ravel()
+    A = np.stack([x, np.ones_like(x)], 1)
+    (a, b), *_ = np.linalg.lstsq(A, y, rcond=None)
+    return np.clip(a * pred.astype(np.float64) + b, 0, 255)
+
+
+def sd7k_metrics(pred: np.ndarray, ref: np.ndarray) -> dict:
+    """Raw and gain/offset-aligned PSNR and SSIM (data range 255)."""
+    al = fit_gain_offset(pred, ref)
+    r = ref.astype(np.float64)
+    return {"psnr_raw": float(peak_signal_noise_ratio(r, pred.astype(np.float64), data_range=255)),
+            "ssim_raw": float(structural_similarity(r, pred.astype(np.float64), data_range=255)),
+            "psnr": float(peak_signal_noise_ratio(r, al, data_range=255)),
+            "ssim": float(structural_similarity(r, al, data_range=255))}

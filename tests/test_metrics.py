@@ -63,3 +63,12 @@ def test_otsu_keeps_text_on_two_level_image():
     from docbin.threshold import otsu
     img = np.full((50, 50), 255, np.uint8); img[20:25, 5:45] = 44
     assert otsu(img).sum() == 5 * 40
+
+
+def test_gain_offset_alignment_removes_global_exposure():
+    from docbin.metrics import sd7k_metrics
+    rng = np.random.default_rng(1)
+    ref = rng.integers(40, 220, (64, 64)).astype(np.uint8)
+    pred = np.clip(ref.astype(float) * 0.8 + 30, 0, 255).astype(np.uint8)  # exposure change only
+    m = sd7k_metrics(pred, ref)
+    assert m["psnr"] > 45 and m["psnr_raw"] < m["psnr"]

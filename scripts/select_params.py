@@ -25,6 +25,9 @@ def main():
     ap.add_argument("--out", default="configs/frozen.yaml")
     a = ap.parse_args()
     d = pd.read_csv(a.scores)
+    ext = Path(a.scores).parent / "scores_niblack_ext.csv.gz"  # Amendment 2
+    if ext.exists():
+        d = pd.concat([d, pd.read_csv(ext)], ignore_index=True)
     d["w"] = d["w"].fillna(-1); d["k"] = d["k"].fillna(-1)  # Otsu has no params
     n_img = d.groupby(["year", "image"]).ngroups
     keys = ["correction", "sizing", "scale", "threshold", "w", "k"]

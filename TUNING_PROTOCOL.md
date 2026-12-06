@@ -91,3 +91,46 @@ Grid edges still reached:
 Stroke-width estimator after Amendment 1: mean absolute error 0.74 px against the
 GT-measured width; it still tends to underestimate thick strokes (6-8 px), see
 `results/dev_tuning/stroke_width_vs_gt.png`.
+
+## Amendment 2 (2026-12-06, before any test-set use)
+
+Niblack's best window was at the grid edge (w = 201) and FM was still rising.
+One extension is run: Niblack w in {301, 401, 601} with the same k grid
+(0.2, 0.4, 0.6, 1.0, 1.5, 2.0), for all pipelines (no correction and the 3
+corrections with every fixed radius / auto factor). Whatever is selected after
+this extension is frozen, even if it is again at the edge (reported as a
+limitation). No other grid changes.
+
+## Amendment 3 (2026-12-06): SD7K design, fixed before any SD7K result is computed
+
+**Leak in the official split.** Grouping SD7K's 7,238 photos by page (correlation
+>= 0.95 between 48x64 grayscale thumbnails of the shadow-free photos) gives 380
+pages; the count is identical for thresholds 0.90-0.99 and agrees with image
+hashes. 71 of the 73 official test pages also occur in the official train split
+(646 train photos). We therefore split by page (`scripts/prepare_sd7k.py`).
+
+**Subset.** Text pages only (< 1% dark area on the clean page; 163 of 380 pages).
+Test = the 30 text pages of the official test split (83 photos, up to 3 shadow
+versions each). Development = 20 pages drawn with seed 0 from the 133 text pages
+that never occur in the official test split (60 photos). Lists:
+`data/sd7k/pages.csv`, `data/sd7k/manifest.csv`.
+
+**Processing.** Grayscale, downscaled by 2 with cv2.INTER_AREA (about 1207 x 1852;
+estimated stroke width ~4 px, similar to DIBCO). Same correction methods and the
+same fixed-radius / auto-factor grids as DIBCO.
+
+**Metrics** (correction quality only; SD7K has no binary text ground truth):
+the shadow-free photo has a different exposure from the shadowed photo (e.g. paper
+level 204 vs 216 in an unshadowed region), so each output is first mapped to the
+target with one least-squares gain and offset per image (the same for every method
+and for the uncorrected input). Primary: PSNR after this mapping. Also reported:
+SSIM after mapping, and raw PSNR/SSIM without mapping.
+
+**Selection.** For each correction method, fixed radius and auto factor chosen on the
+development photos by mean page-level PSNR (mean of a page's versions first). Ties
+< 0.01 dB go to the smaller value.
+
+**Test.** Page-level scores (mean over a page's versions) on the 30 test pages.
+Secondary, pre-declared comparison: closing fixed vs closing automatic, paired
+Wilcoxon signed-rank on page-level PSNR (two-sided, zsplit). Binarization on SD7K
+is inspected visually only (frozen DIBCO thresholds).
