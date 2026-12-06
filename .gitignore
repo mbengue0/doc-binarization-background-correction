@@ -12,3 +12,8 @@ results/*.log
 __pycache__/
 .pytest_cache/
 *.pyc
+
+# Outputs made from SD7K photos (not redistributed) and the rendered video
+results/demo/
+results/sd7k/test_outputs/
+*.mp4
