@@ -17,3 +17,4 @@ __pycache__/
 results/demo/
 results/sd7k/test_outputs/
 *.mp4
+demo_out/

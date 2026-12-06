@@ -38,7 +38,7 @@ results/                   outputs
 
 ```
 pip install -r requirements.txt
-PYTHONPATH=src python -m pytest tests        # must pass before any experiment
+PYTHONPATH=src python -m pytest tests        # must pass before any experiment (10 tests)
 python scripts/make_synthetic.py
 python scripts/run_experiment.py --images data/synthetic/img --gt data/synthetic/gt \
     --config configs/baseline.yaml --out results/smoke_synthetic
@@ -96,9 +96,20 @@ https://github.com/kzagoris/DibcoEvaluation (MIT licence, see `third_party/LICEN
 * SD7K, 30 unseen text pages: PSNR after exposure matching 21.7 -> 28.6 dB with closing; automatic vs
   fixed differs by 0.02 dB (p = 0.047).
 
-## Demo
+## Live demo (for the presentation)
 
 ```
-python scripts/demo.py path/to/photo.png --out demo_out      # every step + a side-by-side panel
-python scripts/make_demo_video.py                             # the silent demo video (needs demo outputs, see its docstring)
+pip install -r requirements.txt
+python -m pytest -q tests/test_app.py    # 10-second self-check before presenting (set PYTHONPATH=src on Linux/macOS)
+python app.py                            # open http://127.0.0.1:7860
 ```
+
+Upload any document photo (for example a phone photo of a page with a hand shadow), choose the
+background method, automatic or fixed size, and the threshold, and press **Run**. The app shows the
+background estimate, the corrected image, and the threshold result with and without correction, and
+lets you download the binary image. Add a ground-truth binary image to get the DIBCO F-measure.
+It uses the same code and frozen settings as the experiments; on DIBCO 2017 image 5 it reports
+77.54 / 81.87 F-measure (test results: 77.51 / 81.93; the small gap comes from reading uploads as
+colour and converting to gray).
+
+Command-line version: `python scripts/demo.py path/to/photo.png --out demo_out`.
