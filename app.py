@@ -87,7 +87,10 @@ def run(img, method_label, sizing, thr_label, fixed_r, factor, gt_img):
 def examples():
     cands = ["data/sd7k/test/input/IMG_8170.png", "data/sd7k/test/input/IMG_7899.png",
              "data/dibco/2017/img/5.png", "data/dibco/2017/img/3.png"]
-    return [[str(ROOT / c)] for c in cands if (ROOT / c).exists()]
+    found = [[str(ROOT / c)] for c in cands if (ROOT / c).exists()]
+    # our own synthetic example (always shipped, also on the hosted demo)
+    found += [[str(p)] for p in sorted((ROOT / "examples").glob("*.png"))]
+    return found
 
 
 with gr.Blocks(title="Document background correction demo") as demo:
@@ -116,7 +119,7 @@ with gr.Blocks(title="Document background correction demo") as demo:
             dl = gr.File(label="Download the corrected binary image")
     ex = examples()
     if ex:
-        gr.Examples(ex, inputs=[inp], label="Examples from the test sets (if the data folder is present)")
+        gr.Examples(ex, inputs=[inp], label="Examples (click one, then Run)")
     for c in (method, thr):
         c.change(defaults, [method, thr], [fixed_r, factor])
     go.click(run, [inp, method, sizing, thr, fixed_r, factor, gt], [o_bg, o_corr, o_none, o_bin, info, dl])
