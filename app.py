@@ -42,6 +42,15 @@ def to_gray(img):
     return g.astype(np.uint8)
 
 
+try:  # Hugging Face ZeroGPU hardware refuses to start without a @spaces.GPU function.
+    import spaces  # preinstalled there; absent locally
+    _gpu = spaces.GPU(duration=30)
+except ImportError:
+    def _gpu(f):
+        return f
+
+
+@_gpu
 def run(img, method_label, sizing, thr_label, fixed_r, factor, gt_img):
     g = to_gray(img)
     if g is None:
