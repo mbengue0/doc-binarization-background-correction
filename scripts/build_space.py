@@ -4,7 +4,7 @@
 
 Contains only what app.py needs: app.py, src/docbin, configs/frozen.yaml, the
 synthetic example page, a requirements file and a README whose header tells
-Spaces to use Gradio and Python 3.13. No dataset images are included.
+Spaces to use Gradio and Python 3.12 (a version ZeroGPU also supports). No dataset images are included.
 """
 import shutil
 from pathlib import Path
@@ -22,7 +22,7 @@ colorFrom: blue
 colorTo: gray
 sdk: gradio
 sdk_version: {gradio.__version__}
-python_version: "3.13"
+python_version: "3.12.12"
 app_file: app.py
 pinned: false
 license: mit
