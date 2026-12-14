@@ -98,6 +98,11 @@ https://github.com/kzagoris/DibcoEvaluation (MIT licence, see `third_party/LICEN
 
 ## Live demo (for the presentation)
 
+**Online, nothing to install:** https://huggingface.co/spaces/mbengue0/document-background-correction
+(built from `scripts/build_space.py`; a sleeping Space takes about a minute to wake up).
+
+Or run it locally:
+
 ```
 pip install -r requirements.txt
 python -m pytest -q tests/test_app.py    # 10-second self-check before presenting (set PYTHONPATH=src on Linux/macOS)
